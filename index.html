@@ -7,7 +7,7 @@
 
     <!-- PWA / Add-to-Home-Screen setup -->
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#2F5233">
+    <meta name="theme-color" content="#0F4C81">
 
     <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
     <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -28,37 +28,39 @@
 
     <style>
         :root {
-            /* Rice-paddy ledger palette */
-            --ink: #24301F;
-            --paddy: #2F5233;
-            --paddy-light: #4C7A4E;
-            --paddy-dark: #203A24;
-            --paper: #F7F2E4;
-            --paper-card: #FFFEFA;
-            --gold: #C99A3E;
-            --stamp-red: #A6402F;
-            --stamp-ochre: #C68A1F;
-            --line: #DCD2B4;
+            --ink: #162436;
+            --navy: #0F4C81;
+            --navy-light: #1D6FA5;
+            --navy-dark: #092F52;
+            --teal-accent: #186A84;
+            --paper: #EEF3F8;
+            --paper-card: #FFFFFF;
+            --gold: #F5B727;
+            --orange: #E66C2C;
+            --green: #1E8E5A;
+            --stamp-red: #D92B2B;
+            --stamp-ochre: #D98218;
+            --line: #CFD9E6;
 
             --bg-color: var(--paper);
             --container-bg: var(--paper-card);
             --text-color: var(--ink);
-            --label-color: #6B6350;
-            --input-bg: #ffffff;
+            --label-color: #4D6078;
+            --input-bg: #FFFFFF;
             --input-border: var(--line);
-            --input-text: #000000;
-            --th-bg: #EFE8D3;
-            --th-color: var(--ink);
-            --td-border: var(--line);
-            --weekend-bg: #EAD9AE;
-            --tint-off-bg: #EEEBE0;
-            --tint-off-border: #9A9378;
+            --input-text: #102033;
+            --th-bg: #E6EEF7;
+            --th-color: var(--navy-dark);
+            --td-border: #D5DFEC;
+            --weekend-bg: #FDE7DC;
+            --tint-off-bg: #EEF2F6;
+            --tint-off-border: #7E90A6;
 
-            --tint-worked-bg: #E9F2E7;
-            --tint-worked-border: var(--paddy-light);
-            --tint-leave-bg: #FBEAE6;
+            --tint-worked-bg: #E3F6EC;
+            --tint-worked-border: var(--green);
+            --tint-leave-bg: #FDE8E8;
             --tint-leave-border: var(--stamp-red);
-            --tint-holiday-bg: #FBF1D9;
+            --tint-holiday-bg: #FFF3D6;
             --tint-holiday-border: var(--stamp-ochre);
 
             --font-display-km: 'Moul', 'Khmer OS Muol', serif;
@@ -68,27 +70,27 @@
         }
 
         [data-theme="dark"] {
-            --ink: #ECE7D6;
-            --bg-color: #14180F;
-            --container-bg: #1C2117;
-            --text-color: #ECE7D6;
-            --label-color: #A9A28C;
-            --input-bg: #232A1D;
-            --input-border: #3B4432;
-            --input-text: #F3F0E4;
-            --th-bg: #232A1D;
-            --th-color: #ECE7D6;
-            --td-border: #3B4432;
-            --weekend-bg: #33301A;
+            --ink: #EAF2FB;
+            --bg-color: #0B1420;
+            --container-bg: #122033;
+            --text-color: #EAF2FB;
+            --label-color: #9BB0C9;
+            --input-bg: #182940;
+            --input-border: #2A4161;
+            --input-text: #F2F7FD;
+            --th-bg: #182A42;
+            --th-color: #D7E7F8;
+            --td-border: #283E5C;
+            --weekend-bg: #3A2024;
 
-            --tint-worked-bg: #202B1E;
-            --tint-worked-border: #6FA96E;
-            --tint-leave-bg: #33201C;
-            --tint-leave-border: #D9695A;
-            --tint-holiday-bg: #332C15;
-            --tint-holiday-border: #E0B45A;
-            --tint-off-bg: #2A2C25;
-            --tint-off-border: #8B8A78;
+            --tint-worked-bg: #153328;
+            --tint-worked-border: #34C77B;
+            --tint-leave-bg: #3B1A22;
+            --tint-leave-border: #FF5C5C;
+            --tint-holiday-bg: #382B12;
+            --tint-holiday-border: #FFBE3B;
+            --tint-off-bg: #1D293A;
+            --tint-off-border: #7D93B0;
         }
 
         * { box-sizing: border-box; }
@@ -103,38 +105,39 @@
         }
 
         .container {
-            max-width: 1050px;
+            max-width: 1120px;
             margin: auto;
             background: var(--container-bg);
             padding: 0;
             border-radius: 16px;
-            box-shadow: 0 6px 24px rgba(36, 48, 31, 0.14);
+            box-shadow: 0 8px 28px rgba(9, 47, 82, 0.14);
             position: relative;
             overflow: hidden;
+            border: 1px solid var(--td-border);
         }
 
-        /* ---------- Header band (letterhead) ---------- */
+        /* ---------- Header band ---------- */
         .header-band {
-            background: linear-gradient(135deg, var(--paddy) 0%, var(--paddy-dark) 100%);
-            padding: 22px 20px 20px;
+            background: linear-gradient(120deg, var(--navy-dark) 0%, var(--navy) 55%, var(--teal-accent) 100%);
+            padding: 20px 22px 18px;
             position: relative;
-            color: #F6F1E1;
+            color: #FFFFFF;
         }
 
         .brand-row {
             display: flex;
             align-items: center;
             gap: 14px;
-            padding-right: 74px;
+            padding-right: 84px;
         }
 
         .brand-mark {
             flex-shrink: 0;
-            width: 46px;
-            height: 46px;
-            border-radius: 50%;
-            background: rgba(255,255,255,0.08);
-            border: 1px solid rgba(255,214,140,0.4);
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.16), rgba(255,255,255,0.05));
+            border: 1px solid rgba(255, 255, 255, 0.32);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -145,41 +148,50 @@
             margin: 0;
             font-family: var(--font-display-en);
             font-weight: 700;
-            font-size: 19px;
-            letter-spacing: 0.05em;
-            color: #FBEFD2;
+            font-size: 20px;
+            letter-spacing: 0.04em;
+            color: #FFFFFF;
         }
 
         .brand-subtitle {
             margin: 3px 0 0;
             font-family: var(--font-body);
             font-size: 12.5px;
-            color: rgba(246,241,225,0.78);
+            color: rgba(255, 255, 255, 0.85);
         }
 
-        .gold-rule {
-            height: 1px;
+        .accent-bar {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            height: 4px;
             margin-top: 16px;
-            background: linear-gradient(90deg, rgba(201,154,62,0) 0%, rgba(201,154,62,0.9) 50%, rgba(201,154,62,0) 100%);
+            border-radius: 999px;
+            overflow: hidden;
         }
+        .accent-bar span:nth-child(1) { background: var(--gold); }
+        .accent-bar span:nth-child(2) { background: var(--orange); }
+        .accent-bar span:nth-child(3) { background: #34C77B; }
+        .accent-bar span:nth-child(4) { background: #38BDF8; }
 
         .theme-toggle {
             position: absolute;
             top: 18px;
             right: 18px;
-            background: rgba(255,255,255,0.1);
-            border: 1px solid rgba(255,214,140,0.35);
-            padding: 7px 11px;
+            background: rgba(255,255,255,0.14);
+            border: 1px solid rgba(255,255,255,0.32);
+            padding: 7px 12px;
             border-radius: 20px;
             cursor: pointer;
             font-size: 12px;
             font-weight: bold;
             font-family: var(--font-body);
-            color: #F6F1E1;
+            color: #FFFFFF;
             display: flex;
             align-items: center;
             gap: 5px;
         }
+
+        .theme-toggle:hover { background: rgba(255,255,255,0.24); }
 
         .theme-toggle .icon-sun { display: none; }
         [data-theme="dark"] .theme-toggle .icon-sun { display: inline-flex; }
@@ -200,7 +212,7 @@
 
         .form-group {
             flex: 1;
-            min-width: 250px;
+            min-width: 220px;
             display: flex;
             flex-direction: column;
         }
@@ -216,12 +228,12 @@
         }
 
         label .icon {
-            color: var(--paddy-light);
+            color: var(--navy-light);
             flex-shrink: 0;
         }
 
         [data-theme="dark"] label .icon {
-            color: var(--tint-worked-border);
+            color: #56B4F5;
         }
 
         select, input {
@@ -238,8 +250,8 @@
 
         select:focus, input:focus {
             outline: none;
-            border-color: var(--paddy-light);
-            box-shadow: 0 0 0 3px rgba(76, 122, 78, 0.18);
+            border-color: var(--navy-light);
+            box-shadow: 0 0 0 3px rgba(29, 111, 165, 0.2);
         }
 
         #grossSalary, #fieldAllowance {
@@ -251,27 +263,27 @@
             font-family: var(--font-display-km);
             font-size: 17px;
             font-weight: 400;
-            margin-top: 26px;
+            margin-top: 24px;
             margin-bottom: 4px;
-            color: var(--paddy);
+            color: var(--navy);
         }
 
         [data-theme="dark"] h3 {
-            color: var(--tint-worked-border);
+            color: #68B8F2;
         }
 
         h3::after {
             content: "";
             display: block;
-            width: 46px;
-            height: 2px;
-            background: var(--gold);
+            width: 54px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--navy), var(--orange));
             margin-top: 6px;
             border-radius: 2px;
         }
 
         .table-hint {
-            font-size: 11.5px;
+            font-size: 12px;
             color: var(--label-color);
             margin: 6px 0 0;
         }
@@ -280,17 +292,18 @@
         .modes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
         .mode-btn {
             display: flex; align-items: center; justify-content: center; gap: 8px;
-            min-height: 50px; padding: 8px 10px; border-radius: 12px;
+            min-height: 50px; padding: 8px 10px; border-radius: 10px;
             border: 2px solid var(--input-border); background: var(--input-bg);
             font-family: var(--font-body); font-weight: 700; font-size: 14px;
             cursor: pointer; line-height: 1.25; text-align: center;
+            transition: all 0.15s ease;
         }
-        .mode-btn.work { color: var(--paddy); }
-        .mode-btn.off { color: var(--stamp-red); }
-        [data-theme="dark"] .mode-btn.work { color: var(--tint-worked-border); }
-        [data-theme="dark"] .mode-btn.off { color: var(--tint-leave-border); }
-        .mode-btn.work[aria-pressed="true"] { background: var(--paddy); border-color: var(--paddy); color: #FBEFD2; }
-        .mode-btn.off[aria-pressed="true"] { background: var(--stamp-red); border-color: var(--stamp-red); color: #fff; }
+        .mode-btn.work { color: var(--green); border-color: #9AD7B6; }
+        .mode-btn.off { color: var(--stamp-red); border-color: #F2B5B5; }
+        [data-theme="dark"] .mode-btn.work { color: #34C77B; border-color: #246A49; }
+        [data-theme="dark"] .mode-btn.off { color: #FF6B6B; border-color: #7A2E38; }
+        .mode-btn.work[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: #FFFFFF; box-shadow: 0 4px 12px rgba(30, 142, 90, 0.28); }
+        .mode-btn.off[aria-pressed="true"] { background: var(--stamp-red); border-color: var(--stamp-red); color: #FFFFFF; box-shadow: 0 4px 12px rgba(217, 43, 43, 0.28); }
         .mode-hint { margin: 8px 2px 0; font-size: 12.5px; color: var(--label-color); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; min-height: 20px; }
         .mode-hint .clearable input { width: 235px; padding: 6px 34px 6px 9px; font-size: 13px; }
         .clearable { position: relative; display: inline-block; }
@@ -303,37 +316,194 @@
         }
         .clearable.has .clr { display: block; }
         .chip {
-            border: 1.5px dashed var(--label-color); background: transparent; color: var(--text-color);
+            border: 1.5px dashed var(--navy-light); background: transparent; color: var(--text-color);
             border-radius: 999px; padding: 5px 12px; font-size: 12px; font-family: var(--font-body); cursor: pointer;
         }
-        .tool-row { display: flex; gap: 10px; margin: 10px 0 14px; }
+        .tool-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0 14px; }
         .btn-holiday {
-            flex: 1; min-height: 46px; border-radius: 12px; border: 2px solid var(--tint-holiday-border);
-            background: var(--tint-holiday-bg); color: var(--text-color); font-family: var(--font-body);
+            flex: 1; min-width: 210px; min-height: 46px; border-radius: 10px; border: 2px solid var(--orange);
+            background: #FFF2E8; color: #9E3D0B; font-family: var(--font-body);
             font-weight: 700; font-size: 13.5px; cursor: pointer; display: flex; align-items: center;
             justify-content: center; gap: 8px; line-height: 1.25; padding: 6px 10px;
         }
+        [data-theme="dark"] .btn-holiday { background: #362115; color: #FF9F68; border-color: #E66C2C; }
+        .btn-pull {
+            min-height: 46px; border-radius: 10px; border: 2px solid var(--navy-light);
+            background: color-mix(in srgb, var(--navy-light) 12%, var(--input-bg));
+            color: var(--navy); font-family: var(--font-body); font-weight: 700; font-size: 13px;
+            cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+            gap: 7px; padding: 6px 14px; line-height: 1.25;
+        }
+        [data-theme="dark"] .btn-pull { color: #7CC2F5; border-color: #3A79A8; }
+        .btn-pull:hover { background: var(--navy-light); color: #FFFFFF; }
         .btn-ghost {
-            min-height: 46px; border-radius: 12px; border: 1px solid var(--input-border); background: transparent;
-            color: var(--label-color); padding: 0 14px; cursor: pointer; font-family: var(--font-body); font-size: 13px;
+            min-height: 46px; border-radius: 10px; border: 1px solid var(--input-border); background: var(--input-bg);
+            color: var(--label-color); padding: 0 14px; cursor: pointer; font-family: var(--font-body); font-size: 13px; font-weight: 700;
+        }
+        .btn-ghost:hover { border-color: var(--navy-light); color: var(--text-color); }
+
+        /* ---------- Workspace with left Month Menu ---------- */
+        .month-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin: 4px 0 10px;
+            padding: 8px 12px;
+            background: var(--th-bg);
+            border: 1px solid var(--td-border);
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 14.5px;
+        }
+        .month-bar-center {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            gap: 10px;
+            padding: 0 4px;
+        }
+        .month-bar-center #monthTitle {
+            grid-column: 2;
+            text-align: center;
+        }
+        .month-bar-center .month-bar-pull {
+            grid-column: 3;
+            justify-self: end;
+        }
+        @media (max-width: 720px) {
+            .month-bar-center {
+                grid-template-columns: 1fr;
+                justify-items: center;
+            }
+            .month-bar-center #monthTitle,
+            .month-bar-center .month-bar-pull {
+                grid-column: 1;
+                justify-self: center;
+            }
+        }
+        .month-bar-pull {
+            min-height: 38px;
+            padding: 5px 12px;
+            font-size: 12.5px;
+            border-radius: 8px;
+            white-space: nowrap;
+        }
+        .nav-btn {
+            width: 36px; height: 36px; border-radius: 8px; border: 1px solid var(--navy);
+            background: var(--navy); color: #FFFFFF; cursor: pointer; font-size: 18px; line-height: 1;
+            flex-shrink: 0;
+        }
+        .nav-btn:hover { background: var(--navy-dark); }
+
+        .cal-workspace {
+            display: grid;
+            grid-template-columns: 112px minmax(0, 1fr);
+            gap: 12px;
+            align-items: start;
         }
 
-        /* ---------- Calendar ---------- */
-        .month-bar { display: flex; align-items: center; justify-content: space-between; margin: 4px 2px 8px; font-weight: 700; font-size: 14.5px; }
-        .nav-btn {
-            width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--input-border);
-            background: var(--input-bg); color: var(--text-color); cursor: pointer; font-size: 18px; line-height: 1;
+        .month-menu {
+            background: var(--th-bg);
+            border: 1px solid var(--td-border);
+            border-radius: 12px;
+            padding: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
         }
+
+        .month-menu-title {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--label-color);
+            text-align: center;
+            padding: 2px 4px 4px;
+            border-bottom: 1px solid var(--td-border);
+        }
+
+        .m-tab {
+            position: relative;
+            width: 100%;
+            border: 1px solid transparent;
+            border-radius: 8px;
+            background: var(--navy-light);
+            color: #FFFFFF;
+            font-family: var(--font-body);
+            padding: 6px 6px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            line-height: 1.15;
+            transition: all 0.14s ease;
+        }
+
+        .m-tab:hover {
+            background: var(--navy-dark);
+            transform: translateX(2px);
+        }
+
+        .m-tab .m-en {
+            font-family: var(--font-mono);
+            font-weight: 700;
+            font-size: 12.5px;
+        }
+
+        .m-tab .m-km {
+            font-size: 10px;
+            opacity: 0.9;
+        }
+
+        .m-tab.active {
+            background: var(--orange);
+            color: #FFFFFF;
+            border-color: #FFFFFF;
+            box-shadow: 0 3px 10px rgba(230, 108, 44, 0.38);
+            font-weight: 700;
+        }
+
+        .m-tab.has-data::after {
+            content: "•";
+            position: absolute;
+            top: 3px;
+            right: 6px;
+            font-size: 14px;
+            color: #FFE066;
+        }
+
+        .m-tab.submitted-month {
+            box-shadow: inset 0 0 0 2px #34C77B;
+        }
+
+        .m-tab.submitted-month .m-sub-badge {
+            display: inline-block;
+            margin-top: 2px;
+            font-size: 9px;
+            font-weight: 700;
+            background: var(--green);
+            color: #FFFFFF;
+            padding: 1px 5px;
+            border-radius: 999px;
+        }
+
+        .m-tab .m-sub-badge {
+            display: none;
+        }
+
         .cal {
             display: grid; grid-template-columns: repeat(7, minmax(0, 1fr));
             border: 1px solid var(--td-border); border-radius: 12px; overflow: hidden; background: var(--container-bg);
         }
-        .dow { background: var(--th-bg); color: var(--th-color); text-align: center; padding: 6px 0 5px; line-height: 1.25; }
+        .dow { background: var(--navy); color: #FFFFFF; text-align: center; padding: 7px 0 6px; line-height: 1.25; }
         .dow b { display: block; font-size: 12px; font-weight: 700; }
-        .dow small { display: block; font-family: var(--font-mono); font-size: 9.5px; color: var(--label-color); }
-        .dow.weekend { background: var(--weekend-bg); color: var(--stamp-red); }
-        .dow.weekend small { color: var(--stamp-red); }
-        .pad { background: var(--th-bg); opacity: 0.45; border-top: 1px solid var(--td-border); border-right: 1px solid var(--td-border); }
+        .dow small { display: block; font-family: var(--font-mono); font-size: 9.5px; color: rgba(255,255,255,0.8); }
+        .dow.weekend { background: var(--orange); color: #FFFFFF; }
+        .dow.weekend small { color: #FFF8F2; }
+        .pad { background: var(--th-bg); opacity: 0.5; border-top: 1px solid var(--td-border); border-right: 1px solid var(--td-border); }
         .day {
             position: relative; min-height: 90px; padding: 5px 3px 4px; border: 0;
             border-top: 1px solid var(--td-border); border-right: 1px solid var(--td-border);
@@ -348,79 +518,137 @@
             display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-weight: 700;
         }
         .day .dm { font-family: var(--font-mono); font-size: 10px; color: var(--label-color); }
-        .day .dmon { font-family: var(--font-mono); font-size: 9px; font-weight: 700; line-height: 1; color: var(--paddy-light); text-transform: uppercase; letter-spacing: .03em; }
+        .day .dmon { font-family: var(--font-mono); font-size: 9px; font-weight: 700; line-height: 1; color: var(--navy-light); text-transform: uppercase; letter-spacing: .03em; }
         #monthTitle { text-align: center; line-height: 1.35; }
-        .period-hint { margin-top: 5px; font-size: 11.5px; color: var(--paddy); font-family: var(--font-mono); font-weight: 700; }
-        [data-theme="dark"] .period-hint { color: var(--tint-worked-border); }
-        .day .dp { font-family: var(--font-mono); font-weight: 700; font-size: 11px; background: var(--text-color); color: var(--container-bg); border-radius: 4px; padding: 0 6px; line-height: 1.5; }
+        .period-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-top: 6px;
+        }
+        .period-hint { font-size: 12px; color: var(--navy); font-family: var(--font-mono); font-weight: 700; }
+        [data-theme="dark"] .period-hint { color: #68B8F2; }
+
+        .submit-status-pill {
+            display: none;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            background: #E3F6EC;
+            color: #146C43;
+            border: 1px solid #2FB36D;
+        }
+        .submit-status-pill.show {
+            display: inline-flex;
+        }
+        [data-theme="dark"] .submit-status-pill {
+            background: #153328;
+            color: #5CE09B;
+            border-color: #2C9E63;
+        }
+
+        .day .dp { font-family: var(--font-mono); font-weight: 700; font-size: 11px; background: var(--navy); color: #FFFFFF; border-radius: 4px; padding: 0 6px; line-height: 1.5; }
         input[data-combo] { cursor: pointer; }
         .pick-scrim { position: fixed; inset: 0; z-index: 100000; display: none; align-items: flex-end; justify-content: center;
-            background: rgba(0,0,0,.45); }
+            background: rgba(9, 25, 45, 0.5); }
         .pick-scrim.open { display: flex; }
         .pick-sheet { width: 100%; max-width: 560px; height: min(78vh, 600px); height: min(78dvh, 600px); display: flex; flex-direction: column;
             background: var(--container-bg); color: var(--text-color); border-radius: 18px 18px 0 0; padding: 14px 14px 10px;
             box-shadow: 0 -8px 30px rgba(0,0,0,.3); }
         .pick-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; font-weight: 700; font-size: 16px; }
-        .pick-head button { border: 0; background: var(--input-bg); color: inherit; width: 38px; height: 38px; border-radius: 50%; font-size: 20px; cursor: pointer; }
+        .pick-head button { border: 0; background: var(--th-bg); color: inherit; width: 38px; height: 38px; border-radius: 50%; font-size: 20px; cursor: pointer; }
         .pick-sheet input.pick-search { width: 100%; font-size: 16px; padding: 11px 12px; margin-bottom: 8px; }
         .pick-list { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; border-top: 1px solid var(--input-border); }
         .pick-list button { display: block; width: 100%; text-align: left; background: transparent; color: inherit; border: 0;
             border-bottom: 1px solid var(--input-border); padding: 14px 8px; min-height: 52px; font: inherit; font-size: 15px; line-height: 1.4; cursor: pointer; }
-        .pick-list button:active { background: var(--input-bg); }
-        .pick-list button.cur { font-weight: 800; color: var(--paddy); }
+        .pick-list button:active { background: var(--th-bg); }
+        .pick-list button.cur { font-weight: 800; color: var(--navy); }
         .pick-list button.new { color: var(--stamp-red); font-weight: 700; }
         .pick-empty { padding: 18px 8px; color: var(--label-color); font-size: 14px; }
         .team-row { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; }
         .team-row .mode-btn { flex: 1 1 0; min-width: 62px; min-height: 40px; padding: 8px 10px; font-size: 14px; }
-        .mode-btn.team { color: var(--paddy); }
-        [data-theme="dark"] .mode-btn.team { color: var(--tint-worked-border); }
-        .mode-btn.team[aria-pressed="true"] { background: var(--paddy); border-color: var(--paddy); color: #FBEFD2; }
+        .mode-btn.team { color: var(--navy); border-color: #B4CFE8; }
+        [data-theme="dark"] .mode-btn.team { color: #7CC2F5; border-color: #2D527A; }
+        .mode-btn.team[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #FFFFFF; }
         .mode-hint select { width: 130px; padding: 6px 9px; font-size: 13px; }
         .mode-hint input[type="number"] { width: 100px; padding: 6px 9px; font-size: 13px; }
         .mode-hint input.proj { width: 120px; padding: 6px 9px; font-size: 13px; }
         .day.weekend { background: color-mix(in srgb, var(--weekend-bg) 55%, var(--container-bg)); }
-        .day.weekend .dn { color: var(--stamp-red); }
-        .day .hdot { position: absolute; top: 5px; right: 5px; width: 7px; height: 7px; border-radius: 50%; background: var(--stamp-ochre); }
+        .day.weekend .dn { color: var(--orange); }
+        .day .hdot { position: absolute; top: 5px; right: 5px; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); }
         .day.cell-worked { background: var(--tint-worked-bg); box-shadow: inset 0 0 0 2px var(--tint-worked-border); }
         .day.cell-leave { background: var(--tint-leave-bg); box-shadow: inset 0 0 0 2px var(--tint-leave-border); }
         .day.cell-holiday { background: var(--tint-holiday-bg); box-shadow: inset 0 0 0 2px var(--tint-holiday-border); }
-        .day.cell-worked .da { color: var(--paddy); }
+        .day.cell-worked .da { color: var(--green); }
         .day.cell-leave .da { color: var(--tint-leave-border); }
         .day.cell-holiday .da { color: var(--stamp-ochre); }
         .day.cell-off { background: var(--tint-off-bg); box-shadow: inset 0 0 0 2px var(--tint-off-border); }
         .day.cell-off .da { color: var(--label-color); }
-        .chip[aria-pressed="true"] { background: var(--paddy); border-color: var(--paddy); border-style: solid; color: #FBEFD2; }
+        .chip[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); border-style: solid; color: #FFFFFF; }
         .prow { display: grid; grid-template-columns: 1fr 38px; gap: 6px; align-items: start; margin-bottom: 8px; padding: 8px; border: 1px solid var(--input-border); border-radius: 10px; }
-        .prow .px { border: 0; background: var(--input-bg); color: var(--stamp-red); width: 38px; height: 38px; border-radius: 50%; font-size: 20px; cursor: pointer; }
+        .prow .px { border: 0; background: var(--th-bg); color: var(--stamp-red); width: 38px; height: 38px; border-radius: 50%; font-size: 20px; cursor: pointer; }
         .legend .dot.off { background: var(--tint-off-border); }
         .mode-btn.team.coded { flex-direction: column; gap: 1px; min-width: 104px; min-height: 52px; padding: 6px 8px; }
         .mode-btn.team.coded b { font-family: var(--font-mono); font-size: 14px; }
-        .mode-btn.team.coded small { font-size: 11px; font-weight: 400; line-height: 1.25; opacity: .85; }
+        .mode-btn.team.coded small { font-size: 11px; font-weight: 400; line-height: 1.25; opacity: .88; }
         .chip.cc { display: inline-flex; flex-direction: column; align-items: flex-start; text-align: left; border-radius: 12px; padding: 6px 12px; }
         .chip.cc b { font-family: var(--font-mono); font-size: 13px; }
-        .chip.cc small { font-size: 11px; font-weight: 400; line-height: 1.25; opacity: .85; }
-        [data-theme="dark"] .day.cell-worked .da { color: var(--tint-worked-border); }
-        .day.today .dn::after { content: ""; display: block; height: 2px; margin-top: 1px; background: var(--text-color); border-radius: 1px; }
+        .chip.cc small { font-size: 11px; font-weight: 400; line-height: 1.25; opacity: .88; }
+        [data-theme="dark"] .day.cell-worked .da { color: #34C77B; }
+        .day.today .dn::after { content: ""; display: block; height: 2.5px; margin-top: 1px; background: var(--orange); border-radius: 2px; }
         @media (min-width: 640px) {
-            .day { min-height: 108px; }
+            .day { min-height: 104px; }
             .day .dn { font-size: 16px; }
             .day .da { font-size: 12px; }
             .day .dm { font-size: 12px; }
         }
+        @media (max-width: 639px) {
+            .cal-workspace {
+                grid-template-columns: 78px minmax(0, 1fr);
+                gap: 8px;
+            }
+            .month-menu { padding: 6px 4px; gap: 4px; }
+            .m-tab { padding: 5px 3px; }
+            .m-tab .m-en { font-size: 11px; }
+            .m-tab .m-km { font-size: 9px; }
+        }
 
-        .live-sum { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 12px; }
-        .live-sum div { background: var(--th-bg); border-radius: 10px; padding: 8px 4px; text-align: center; font-size: 11px; color: var(--label-color); line-height: 1.3; }
-        .live-sum b { display: block; font-family: var(--font-mono); font-size: 18px; color: var(--text-color); }
+        /* Vibrant KPI summary strip */
+        .live-sum { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 12px; }
+        .live-sum > div {
+            background: var(--th-bg);
+            border-radius: 10px;
+            padding: 9px 6px;
+            text-align: center;
+            font-size: 11.5px;
+            color: var(--label-color);
+            line-height: 1.3;
+            border-top: 3px solid var(--navy);
+        }
+        .live-sum > div:nth-child(1) { border-top-color: var(--green); }
+        .live-sum > div:nth-child(2) { border-top-color: var(--stamp-red); }
+        .live-sum > div:nth-child(3) { border-top-color: var(--gold); }
+        .live-sum > div:nth-child(4) { border-top-color: var(--orange); }
+        .live-sum > div:nth-child(5) { border-top-color: var(--navy-light); }
+        .live-sum b { display: block; font-family: var(--font-mono); font-size: 19px; color: var(--text-color); }
+        @media (max-width: 560px) {
+            .live-sum { grid-template-columns: repeat(2, 1fr); }
+        }
 
         .hol-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; }
         .hol-list li { display: flex; gap: 12px; align-items: center; border: 1.5px solid var(--tint-holiday-border); background: var(--tint-holiday-bg); border-radius: 10px; padding: 8px 12px; }
-        .hol-list .hd { font-family: var(--font-mono); font-weight: 700; font-size: 14px; min-width: 52px; text-align: center; }
+        .hol-list .hd { font-family: var(--font-mono); font-weight: 700; font-size: 14px; min-width: 52px; text-align: center; color: var(--stamp-ochre); }
         .hol-list .ht { font-size: 12.5px; line-height: 1.4; }
         .hol-list .ht small { display: block; color: var(--label-color); font-size: 11px; }
         .hol-note { margin: 10px 2px 0; font-size: 11px; color: var(--label-color); }
 
         /* ---------- Day sheet ---------- */
-        .scrim { position: fixed; inset: 0; background: rgba(0,0,0,0.45); display: none; align-items: flex-end; justify-content: center; z-index: 50; }
+        .scrim { position: fixed; inset: 0; background: rgba(9, 25, 45, 0.5); display: none; align-items: flex-end; justify-content: center; z-index: 50; }
         .scrim.open { display: flex; }
         .sheet { width: 100%; max-width: 520px; background: var(--container-bg); color: var(--text-color); border-radius: 18px 18px 0 0; padding: 18px 18px 22px; max-height: 90vh; overflow: auto; }
         .sheet h4 { margin: 0 0 4px; font-size: 16px; font-family: var(--font-body); }
@@ -429,20 +657,23 @@
         .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
         .chips .chip { border-style: solid; }
         .sheet .acts { display: flex; gap: 10px; margin-top: 16px; }
-        .sheet .save { flex: 1; min-height: 46px; border: 0; border-radius: 10px; background: var(--paddy); color: #FBEFD2; font-family: var(--font-body); font-weight: 700; font-size: 15px; cursor: pointer; }
+        .sheet .save { flex: 1; min-height: 46px; border: 0; border-radius: 10px; background: var(--navy); color: #FFFFFF; font-family: var(--font-body); font-weight: 700; font-size: 15px; cursor: pointer; }
 
         .btn-export {
             width: 100%; margin-top: 10px; min-height: 46px; border-radius: 9px; cursor: pointer;
-            border: 2px solid var(--paddy); background: transparent; color: var(--paddy);
+            border: 2px solid var(--navy); background: transparent; color: var(--navy);
             font-family: var(--font-body); font-weight: bold; font-size: 14px;
             display: flex; align-items: center; justify-content: center; gap: 8px;
         }
-        [data-theme="dark"] .btn-export { border-color: var(--tint-worked-border); color: var(--tint-worked-border); }
+        .btn-export:hover { background: var(--th-bg); }
+        [data-theme="dark"] .btn-export { border-color: #56B4F5; color: #56B4F5; }
 
         .toast {
             position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px);
-            background: #26301F; color: #F6F1E1; padding: 11px 18px; border-radius: 10px; font-size: 13px;
+            background: var(--navy-dark); color: #FFFFFF; border: 1px solid rgba(255,255,255,0.2);
+            padding: 11px 18px; border-radius: 10px; font-size: 13px;
             opacity: 0; pointer-events: none; transition: 0.2s; z-index: 60; max-width: 90vw; text-align: center;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.25);
         }
         .toast.show { opacity: 1; transform: translateX(-50%); }
 
@@ -451,7 +682,7 @@
             flex-wrap: wrap;
             gap: 12px;
             margin-top: 10px;
-            font-size: 11px;
+            font-size: 11.5px;
             color: var(--label-color);
         }
 
@@ -462,8 +693,8 @@
         }
 
         .legend .dot {
-            width: 9px;
-            height: 9px;
+            width: 10px;
+            height: 10px;
             border-radius: 3px;
             display: inline-block;
         }
@@ -473,8 +704,8 @@
         .legend .dot.holiday { background: var(--tint-holiday-border); }
 
         .btn-submit {
-            background-color: var(--paddy);
-            color: #FBEFD2;
+            background: linear-gradient(90deg, var(--navy) 0%, var(--teal-accent) 100%);
+            color: #FFFFFF;
             border: none;
             padding: 13px;
             font-size: 15px;
@@ -488,23 +719,242 @@
             align-items: center;
             justify-content: center;
             gap: 8px;
-            transition: background 0.2s;
+            box-shadow: 0 4px 14px rgba(15, 76, 129, 0.25);
+            transition: transform 0.12s ease, filter 0.15s ease;
         }
 
         .btn-submit:hover {
-            background-color: var(--paddy-dark);
+            filter: brightness(1.07);
         }
 
         #loading {
             display: none;
             text-align: center;
-            color: var(--paddy);
+            color: var(--navy);
             margin-top: 12px;
             font-weight: bold;
             font-size: 13.5px;
         }
 
-        [data-theme="dark"] #loading { color: var(--tint-worked-border); }
+        [data-theme="dark"] #loading { color: #56B4F5; }
+
+        /* ---------- Collapsible Annual 12-Month Summary Table Card ---------- */
+        .annual-card {
+            margin-top: 20px;
+        }
+
+        .annual-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .annual-header-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex: 1;
+            min-width: 240px;
+        }
+
+        .annual-header h3 {
+            margin: 0;
+        }
+
+        .collapse-toggle-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            border: 1px solid var(--td-border);
+            background: var(--th-bg);
+            color: var(--text-color);
+            font-family: var(--font-body);
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .collapse-toggle-btn:hover {
+            border-color: var(--navy-light);
+            background: color-mix(in srgb, var(--navy-light) 12%, var(--th-bg));
+        }
+
+        .collapse-chevron {
+            display: inline-block;
+            transition: transform 0.22s ease;
+            font-size: 12px;
+            line-height: 1;
+        }
+
+        .annual-card.collapsed .collapse-chevron {
+            transform: rotate(-90deg);
+        }
+
+        .annual-body {
+            margin-top: 12px;
+        }
+
+        .annual-card.collapsed .annual-body {
+            display: none;
+        }
+
+        .annual-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .annual-badge {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 5px 11px;
+            border-radius: 999px;
+            background: var(--th-bg);
+            color: var(--navy);
+            border: 1px solid var(--td-border);
+        }
+
+        [data-theme="dark"] .annual-badge {
+            color: #68B8F2;
+        }
+
+        .annual-badge.done {
+            background: #E3F6EC;
+            color: #146C43;
+            border-color: #2FB36D;
+        }
+
+        [data-theme="dark"] .annual-badge.done {
+            background: #153328;
+            color: #5CE09B;
+            border-color: #2C9E63;
+        }
+
+        .annual-table-wrap {
+            width: 100%;
+            overflow-x: auto;
+            border: 1px solid var(--td-border);
+            border-radius: 12px;
+            background: var(--container-bg);
+        }
+
+        .annual-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 780px;
+            font-size: 12.5px;
+        }
+
+        .annual-table th {
+            background: var(--navy);
+            color: #FFFFFF;
+            font-weight: 700;
+            padding: 10px 8px;
+            text-align: center;
+            border-bottom: 2px solid var(--navy-dark);
+            white-space: nowrap;
+        }
+
+        .annual-table th:first-child {
+            text-align: left;
+            padding-left: 12px;
+        }
+
+        .annual-table td {
+            padding: 9px 8px;
+            border-bottom: 1px solid var(--td-border);
+            text-align: center;
+            font-family: var(--font-mono);
+            font-size: 12.5px;
+        }
+
+        .annual-table td:first-child {
+            text-align: left;
+            padding-left: 12px;
+            font-family: var(--font-body);
+            font-weight: 700;
+        }
+
+        .annual-table tbody tr {
+            cursor: pointer;
+            transition: background 0.14s ease;
+        }
+
+        .annual-table tbody tr:hover {
+            background: var(--th-bg);
+        }
+
+        .annual-table tbody tr.is-current {
+            background: color-mix(in srgb, var(--orange) 12%, var(--container-bg));
+            box-shadow: inset 3px 0 0 var(--orange);
+        }
+
+        .annual-table tbody tr.is-empty {
+            opacity: 0.65;
+        }
+
+        .st-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 3px 9px;
+            border-radius: 999px;
+            font-family: var(--font-body);
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .st-pill.sent {
+            background: #E3F6EC;
+            color: #146C43;
+            border: 1px solid #2FB36D;
+        }
+
+        [data-theme="dark"] .st-pill.sent {
+            background: #153328;
+            color: #5CE09B;
+            border-color: #2C9E63;
+        }
+
+        .st-pill.draft {
+            background: #FFF3D6;
+            color: #9E5B08;
+            border: 1px solid #E5A93B;
+        }
+
+        [data-theme="dark"] .st-pill.draft {
+            background: #382B12;
+            color: #FFBE3B;
+            border-color: #9E731D;
+        }
+
+        .st-pill.empty {
+            background: var(--th-bg);
+            color: var(--label-color);
+            border: 1px solid var(--td-border);
+        }
+
+        .annual-table tfoot td {
+            background: var(--th-bg);
+            font-weight: 700;
+            border-top: 2px solid var(--navy);
+            border-bottom: 0;
+            color: var(--th-color);
+            padding: 11px 8px;
+        }
+
+        .annual-table tfoot td:first-child {
+            padding-left: 12px;
+            font-family: var(--font-body);
+        }
 
         /* ---------- Summary card ---------- */
         #summaryModal {
@@ -538,12 +988,12 @@
             gap: 8px;
             font-family: var(--font-display-km);
             font-size: 18px;
-            color: var(--paddy);
+            color: var(--green);
         }
 
         .summary-box h3.summary-title::after { display: none; }
 
-        [data-theme="dark"] .summary-box h3.summary-title { color: var(--tint-worked-border); }
+        [data-theme="dark"] .summary-box h3.summary-title { color: #34C77B; }
 
         .summary-sub {
             text-align: center;
@@ -574,16 +1024,16 @@
 
         .summary-card .num {
             font-family: var(--font-mono);
-            font-size: 19px;
+            font-size: 20px;
             font-weight: bold;
-            color: var(--paddy);
+            color: var(--green);
             display: block;
         }
 
-        [data-theme="dark"] .summary-card.worked .num { color: var(--tint-worked-border); }
+        [data-theme="dark"] .summary-card.worked .num { color: #34C77B; }
 
         .summary-card.off .num { color: var(--stamp-red); }
-        .summary-card.holiday .num { color: var(--stamp-ochre); }
+        .summary-card.holiday .num { color: var(--orange); }
 
         .summary-card .lbl {
             font-size: 11px;
@@ -639,6 +1089,62 @@
             color: white;
         }
 
+
+        /* ---------- Hover animations on buttons & inputs ---------- */
+        button,
+        select,
+        input[type="text"],
+        input[type="number"],
+        input[type="month"] {
+            transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+                        box-shadow 0.18s ease,
+                        border-color 0.18s ease,
+                        background-color 0.18s ease,
+                        filter 0.18s ease;
+        }
+
+        select:not(:disabled):hover,
+        input:not([readonly]):not(:disabled):hover {
+            border-color: var(--navy-light);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(15, 76, 129, 0.12);
+        }
+
+        [data-theme="dark"] select:not(:disabled):hover,
+        [data-theme="dark"] input:not([readonly]):not(:disabled):hover {
+            border-color: #56B4F5;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+        }
+
+        button:not(:disabled):hover {
+            transform: translateY(-1.5px);
+            box-shadow: 0 5px 14px rgba(15, 76, 129, 0.16);
+        }
+
+        button:not(:disabled):active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        .mode-btn.work:hover {
+            background: color-mix(in srgb, var(--green) 10%, var(--input-bg));
+            border-color: var(--green);
+        }
+
+        .mode-btn.off:hover {
+            background: color-mix(in srgb, var(--stamp-red) 10%, var(--input-bg));
+            border-color: var(--stamp-red);
+        }
+
+        .btn-holiday:hover {
+            filter: brightness(0.97);
+            box-shadow: 0 5px 14px rgba(230, 108, 44, 0.22);
+        }
+
+        .chip:hover {
+            border-color: var(--navy);
+            background: color-mix(in srgb, var(--navy-light) 10%, transparent);
+        }
+
         @media (max-width: 480px) {
             .brand-title { font-size: 16px; }
             .brand-subtitle { font-size: 11.5px; }
@@ -657,20 +1163,19 @@
 
         <div class="brand-row">
             <div class="brand-mark">
-                <svg viewBox="0 0 48 48" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M24 44V16"/>
-                    <path d="M24 16c0-6 4-10 10-12-2 6-3 10-10 12z"/>
-                    <path d="M24 22c0-5-4-9-9-11 1 5 3 9 9 11z"/>
-                    <ellipse cx="20" cy="10" rx="2.1" ry="3.2" transform="rotate(-30 20 10)"/>
-                    <ellipse cx="28" cy="7" rx="2.1" ry="3.2" transform="rotate(25 28 7)"/>
+                <svg viewBox="0 0 48 48" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="7" y="9" width="34" height="30" rx="5"/>
+                    <path d="M7 18h34"/>
+                    <path d="M16 9v9M32 9v9"/>
+                    <path d="M15 30l5-5 4 4 9-8"/>
                 </svg>
             </div>
             <div class="brand-text">
                 <h1 class="brand-title">RISING PHOENIX CO., LTD</h1>
-                <p class="brand-subtitle">Staff Timesheet Submission Form</p>
+                <p class="brand-subtitle">Staff Timesheet Submission Dashboard</p>
             </div>
         </div>
-        <div class="gold-rule"></div>
+        <div class="accent-bar"><span></span><span></span><span></span><span></span></div>
     </div>
 
     <div class="content-pad">
@@ -686,17 +1191,32 @@
                     </select>
                 </div>
 
+                <div class="form-group" style="max-width: 190px;">
+                    <label for="yearSelect">
+                        <span class="icon"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16"/><path d="M8 3.5v3.5M16 3.5v3.5"/></svg></span>
+                        ឆ្នាំ (Year):
+                    </label>
+                    <select id="yearSelect" aria-label="ជ្រើសរើសឆ្នាំ"></select>
+                </div>
+
                 <div class="form-group">
                     <label for="monthYear">
                         <span class="icon"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16"/><path d="M8 3.5v3.5M16 3.5v3.5"/></svg></span>
-                        ខែបញ្ចប់ (Period ends in):
+                        ខែបញ្ចប់ (Period ends in — ឬចុចម៉ឺនុយខែខាងក្រោម):
                     </label>
                     <input type="month" id="monthYear" required>
-                    <div class="period-hint" id="periodHint"></div>
                 </div>
             </div>
 
-            <div class="form-row">
+            <div class="period-wrap">
+                <div class="period-hint" id="periodHint"></div>
+                <span class="submit-status-pill" id="submitStatusPill">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                    <span id="submitStatusText">បានបញ្ជូនរួចរាល់ (Submitted)</span>
+                </span>
+            </div>
+
+            <div class="form-row" style="margin-top: 12px;">
                 <div class="form-group">
                     <label for="grossSalary">
                         <span class="icon"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M9.3 9.3c0-1 1-1.8 2.7-1.8s2.7.9 2.7 2c0 2.6-5.4 1.4-5.4 4 0 1.1 1.2 2 2.7 2s2.7-.8 2.7-1.8"/></svg></span>
@@ -709,12 +1229,12 @@
                         <span class="icon"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c0-7 2-12 6-16-6 1-9 6-9 12"/><path d="M12 21c0-6-2-10-5-13"/></svg></span>
                         ប្រាក់ឧបត្ថម្ភទីវាល (Field ration):
                     </label>
-                    <input type="number" id="fieldAllowance" placeholder="គណនាស្វ័យប្រវត្តិ" readonly style="background-color: var(--th-bg); font-weight: bold; color: var(--paddy);">
+                    <input type="number" id="fieldAllowance" placeholder="គណនាស្វ័យប្រវត្តិ" readonly style="background-color: var(--th-bg); font-weight: bold; color: var(--green);">
                 </div>
             </div>
 
             <h3>តារាងសកម្មភាពប្រចាំថ្ងៃ (Daily Activities)</h3>
-            <p class="table-hint">ជ្រើស «ថ្ងៃធ្វើការ» (D-HQ / D-F / D-FN + Programme + Task) ឬ «ថ្ងៃឈប់» (W, X, AL, SL, PH...) រួចចុចលើថ្ងៃក្នុងប្រតិទិន ឬចុចថ្ងៃណាមួយដោយផ្ទាល់ ដើម្បីកែ។ ជួរ Σ per day ក្នុង Sheet មានរូបមន្តស្រាប់ — Form មិនប៉ះពាល់ទេ។</p>
+            <p class="table-hint">ចុចលើម៉ឺនុយខែខាងឆ្វេងដើម្បីប្តូរខែភ្លាមៗ • ជ្រើស «ថ្ងៃធ្វើការ» ឬ «ថ្ងៃឈប់» រួចចុចលើថ្ងៃក្នុងប្រតិទិន • ពេល Submit រួច ទិន្នន័យនៅតែបង្ហាញលើអេក្រង់ដើម្បីងាយស្រួលពិនិត្យ ឬប្តូរទៅខែផ្សេងទៀត។</p>
 
             <div class="modes">
                 <button type="button" class="mode-btn work" id="modeWork" aria-pressed="false" onclick="setMode('worked')">
@@ -733,15 +1253,26 @@
                     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>
                     ទាញថ្ងៃឈប់សម្រាកតាមសេចក្តីប្រកាស
                 </button>
-                <button type="button" class="btn-ghost" onclick="clearMonth()">សម្អាត</button>
+                <button type="button" class="btn-ghost" onclick="clearMonth()">សម្អាតខែនេះ</button>
             </div>
 
             <div class="month-bar">
                 <button type="button" class="nav-btn" onclick="stepMonth(-1)" aria-label="ខែមុន">‹</button>
-                <span id="monthTitle"></span>
+                <div class="month-bar-center">
+                    <span id="monthTitle"></span>
+                    <button type="button" class="btn-pull month-bar-pull" id="btnPullSheet" onclick="pullFromSheet(false)">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        ទាញទិន្នន័យដែលបានបញ្ជូនពី Sheet
+                    </button>
+                </div>
                 <button type="button" class="nav-btn" onclick="stepMonth(1)" aria-label="ខែក្រោយ">›</button>
             </div>
-            <div class="cal" id="cal"></div>
+
+            <div class="cal-workspace">
+                <aside class="month-menu" id="monthMenu" aria-label="ម៉ឺនុយជ្រើសរើសខែ"></aside>
+                <div class="cal" id="cal"></div>
+            </div>
+
             <div class="legend">
                 <span><span class="dot worked"></span>ធ្វើការ (D-HQ, D-F, D-FN)</span>
                 <span><span class="dot leave"></span>ច្បាប់ (AL, SL, PL, ML, EL, DL...)</span>
@@ -766,13 +1297,54 @@
     </div>
 </div>
 
-<!-- Summary shown after a successful submit; stays visible until a new month is chosen -->
+<!-- Collapsible Annual 12-Month Summary Table -->
+<div class="container annual-card" id="annualSummaryCard">
+    <div class="content-pad">
+        <div class="annual-header">
+            <div class="annual-header-left">
+                <h3 id="annualTableTitle">តារាងសង្ខេបប្រចាំឆ្នាំ ទាំង ១២ ខែ</h3>
+                <button type="button" class="collapse-toggle-btn" id="toggleAnnualBtn" aria-expanded="true" aria-controls="annualCollapsibleBody" onclick="toggleAnnualCollapse()">
+                    <span class="collapse-chevron" id="annualChevron">▾</span>
+                    <span id="annualToggleLabel">បង្រួម</span>
+                </button>
+            </div>
+            <div class="annual-badges">
+                <span class="annual-badge done" id="annualSubmittedCount">បានបញ្ជូន: 0/12 ខែ</span>
+                <span class="annual-badge" id="annualFilledCount">បានបំពេញ: 0/12 ខែ</span>
+            </div>
+        </div>
+        <div class="annual-body" id="annualCollapsibleBody">
+            <p class="table-hint" style="margin-bottom: 12px;">បង្ហាញទិន្នន័យសង្ខេបនៃខែទាំង ១២ ក្នុងឆ្នាំដែលបានជ្រើស (ចុចលើជួរខែណាមួយ ដើម្បីបើកមើល ឬកែសម្រួលប្រតិទិនខែនោះភ្លាមៗ)។</p>
+            <div class="annual-table-wrap">
+                <table class="annual-table" aria-label="តារាងសង្ខេបប្រចាំឆ្នាំ ទាំង ១២ ខែ">
+                    <thead>
+                        <tr>
+                            <th>ខែ (Month)</th>
+                            <th>រយៈពេល (Period)</th>
+                            <th>ស្ថានភាព (Status)</th>
+                            <th>ធ្វើការ</th>
+                            <th>ច្បាប់</th>
+                            <th>បុណ្យ</th>
+                            <th>W / X</th>
+                            <th>Field Ration ($)</th>
+                            <th>ចំណូលសរុប ($)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="annualTableBody"></tbody>
+                    <tfoot id="annualTableFoot"></tfoot>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Summary card: stays visible after submit until user picks another month or clears history -->
 <div class="container" id="summaryModal">
     <div class="content-pad">
         <div class="summary-box">
             <h3 class="summary-title">
-                <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.3l2.6 2.6L16.5 9"/></svg>
-                សង្ខេបទិន្នន័យដែលបានបញ្ជូនចុងក្រោយ
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.3l2.6 2.6L16.5 9"/></svg>
+                បានបញ្ជូនរួចរាល់ — សង្ខេបទិន្នន័យ
             </h3>
             <div class="summary-sub" id="summaryStaffLine"></div>
 
@@ -867,11 +1439,12 @@
 <div class="toast" id="toast" role="status"></div>
 
 <script>
-        const scriptURL = 'https://script.google.com/macros/s/AKfycbwMZYPq_XcIL1KFJMUkp3cZ7nvines_n2Is-2dUFmSJu406nXf5EAOUMRLpWL9Vs2Kw/exec';
+    const scriptURL = 'https://script.google.com/macros/s/AKfycbwMZYPq_XcIL1KFJMUkp3cZ7nvines_n2Is-2dUFmSJu406nXf5EAOUMRLpWL9Vs2Kw/exec';
 
     const $ = id => document.getElementById(id);
     const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     const MONTH_EN = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+    const MONTH_SHORT_EN = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
     const MONTH_KM = ["មករា","កុម្ភៈ","មីនា","មេសា","ឧសភា","មិថុនា","កក្កដា","សីហា","កញ្ញា","តុលា","វិច្ឆិកា","ធ្នូ"];
     const DOW = [["អា","Sun"],["ច","Mon"],["អ","Tue"],["ពុ","Wed"],["ព្រ","Thu"],["សុ","Fri"],["សៅ","Sat"]];
     const kmNum = n => String(n).replace(/\d/g, d => "០១២៣៤៥៦៧៨៩"[d]);
@@ -882,9 +1455,22 @@
         else { body.setAttribute('data-theme', 'light'); themeText.textContent = 'Dark'; }
     }
 
-    /* ================= Attendance codes (row "Attendance" in the sheet) =================
-       If the sheet's Attendance cells have a dropdown list, Apps Script sends that list as data.attCodes
-       and it replaces this default list. kind: work | leave | holiday | off */
+    function setAnnualCollapsed(collapsed) {
+        const card = $('annualSummaryCard');
+        const btn = $('toggleAnnualBtn');
+        const lbl = $('annualToggleLabel');
+        if (!card || !btn || !lbl) return;
+        card.classList.toggle('collapsed', !!collapsed);
+        btn.setAttribute('aria-expanded', String(!collapsed));
+        lbl.textContent = collapsed ? 'ពន្លា' : 'បង្រួម';
+        localStorage.setItem('annualSummaryCollapsed', collapsed ? '1' : '0');
+    }
+
+    function toggleAnnualCollapse() {
+        const isCollapsed = $('annualSummaryCard').classList.contains('collapsed');
+        setAnnualCollapsed(!isCollapsed);
+    }
+
     const ATT_INFO = {
         'D-HQ': { kind: 'work',    km: 'ធ្វើការ ការិយាល័យ / HQ (Duty – office/HQ)' },
         'D-F':  { kind: 'work',    km: 'ធ្វើការ ទីវាល (Duty – field)' },
@@ -903,7 +1489,7 @@
         'NE':   { kind: 'leave',   km: 'NE' }
     };
     let ATT_CODES = Object.keys(ATT_INFO);
-    let ATT_MEANING = {};   // from Program tab (columns D:E "Code" / "Meaning") -> shown as notes next to every code
+    let ATT_MEANING = {};
     const attKm = c => ATT_MEANING[c] || (ATT_INFO[c] && ATT_INFO[c].km) || '';
     function kindOf(c) {
         c = String(c || '').trim();
@@ -911,8 +1497,8 @@
         if (ATT_INFO[c]) return ATT_INFO[c].kind;
         return /^D-/i.test(c) ? 'work' : 'leave';
     }
-    const FIELD_RATE = '3';   // default Field ration ($ per day) for D-F / D-FN, filled automatically
-    const isField = c => kindOf(c) === 'work' && String(c).trim().toUpperCase() !== 'D-HQ';   // field ration only for D-F / D-FN
+    const FIELD_RATE = '3';
+    const isField = c => kindOf(c) === 'work' && String(c).trim().toUpperCase() !== 'D-HQ';
     const workCodes = () => ATT_CODES.filter(c => kindOf(c) === 'work');
     const offCodes = () => ATT_CODES.filter(c => kindOf(c) !== 'work');
     const CELL_CLS = { work: 'cell-worked', leave: 'cell-leave', holiday: 'cell-holiday', off: 'cell-off' };
@@ -920,8 +1506,9 @@
     const taskShort = t => String(t || '').split(/\s[–-]\s/)[0].trim();
 
     /* ================= State ================= */
-    let days = {};            // { 5: { att:'D-F', progs:[{p:'P-20002 · IBIS Rice', t:'AD – Admin'}], amount:'12' } }
-    let mode = null;          // null | 'worked' | 'notwork'
+    let days = {};
+    let periodStore = {};
+    let mode = null;
     let editing = null;
     let lastMonthVal = '';
     let workAtt = '', workProg = '', workTask = '', workAmount = '', splitAdd = false;
@@ -935,13 +1522,159 @@
         return { y, m };
     }
 
-    /* ================= Reporting period: 26th of previous month -> 25th of selected month =================
-       The month picker means "the month in which the period ENDS" (e.g. Nov 2026 = 26 Oct -> 25 Nov).
-       Day numbers never collide (26-31 = previous month, 1-25 = selected month), so `days{}` stays keyed by day number. */
+    function populateYearSelect(selectedYear) {
+        const sel = $('yearSelect');
+        const minY = 2026;
+        const curY = new Date().getFullYear();
+        const targetY = Math.max(minY, selectedYear || curY);
+        const endY = Math.max(2030, targetY + 2);
+        sel.innerHTML = '';
+        for (let yr = minY; yr <= endY; yr++) {
+            const opt = document.createElement('option');
+            opt.value = String(yr);
+            opt.textContent = `${yr} (${kmNum(yr)})`;
+            if (yr === targetY) opt.selected = true;
+            sel.appendChild(opt);
+        }
+    }
+
+    function renderMonthMenu() {
+        const { y, m } = ym();
+        const menu = $('monthMenu');
+        if (!menu) return;
+        let html = `<div class="month-menu-title">ខែ ${kmNum(y)}</div>`;
+        for (let idx = 0; idx < 12; idx++) {
+            const mNum = idx + 1;
+            const key = `${y}-${String(mNum).padStart(2, '0')}`;
+            const isActive = mNum === m;
+            const entry = isActive ? { days, submittedAt: periodStore[key]?.submittedAt } : periodStore[key];
+            const hasDays = !!(entry && entry.days && Object.values(entry.days).some(r => r && r.att));
+            const isSub = !!(entry && entry.submittedAt);
+            const cls = [
+                'm-tab',
+                isActive ? 'active' : '',
+                hasDays ? 'has-data' : '',
+                isSub ? 'submitted-month' : ''
+            ].join(' ').trim();
+            html += `<button type="button" class="${cls}" data-m="${mNum}" title="${MONTH_EN[idx]} (${MONTH_KM[idx]}) ${y}">
+                <span class="m-en">${MONTH_SHORT_EN[idx]}</span>
+                <span class="m-km">${MONTH_KM[idx]}</span>
+                <span class="m-sub-badge">✓ Sent</span>
+            </button>`;
+        }
+        menu.innerHTML = html;
+        menu.querySelectorAll('.m-tab').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const targetM = Number(btn.dataset.m);
+                selectYearMonth(y, targetM);
+            });
+        });
+    }
+
+    function renderAnnualSummaryTable() {
+        const { y, m } = ym();
+        const tbody = $('annualTableBody');
+        const tfoot = $('annualTableFoot');
+        if (!tbody || !tfoot) return;
+
+        $('annualTableTitle').textContent = `តារាងសង្ខេបប្រចាំឆ្នាំ ${y} (${kmNum(y)}) — ទាំង ១២ ខែ`;
+
+        const defaultGross = parseFloat($('grossSalary').value) || 0;
+        let submittedCount = 0;
+        let filledCount = 0;
+        let totWorked = 0, totLeave = 0, totHoliday = 0, totOff = 0, totRation = 0, totGrand = 0;
+
+        let rowsHtml = '';
+        for (let idx = 0; idx < 12; idx++) {
+            const mNum = idx + 1;
+            const key = `${y}-${String(mNum).padStart(2, '0')}`;
+            const isCurrent = mNum === m;
+            const stored = periodStore[key] || {};
+            const activeDays = isCurrent ? days : (stored.days || {});
+            const st = statsOf(activeDays);
+            const hasAny = st.filled > 0;
+            const isSub = !!stored.submittedAt;
+
+            if (isSub) submittedCount++;
+            if (hasAny || isSub) filledCount++;
+
+            const basePay = (stored.summary && typeof stored.summary.grossSalaryVal === 'number')
+                ? stored.summary.grossSalaryVal
+                : (hasAny ? defaultGross : 0);
+            const grand = hasAny ? (basePay + st.total) : 0;
+
+            totWorked += st.worked;
+            totLeave += st.leave;
+            totHoliday += st.holiday;
+            totOff += st.off;
+            totRation += st.total;
+            totGrand += grand;
+
+            let statusHtml = `<span class="st-pill empty">មិនទាន់បំពេញ</span>`;
+            if (isSub) {
+                statusHtml = `<span class="st-pill sent">✓ ${esc(stored.submittedAt)}</span>`;
+            } else if (hasAny) {
+                statusHtml = `<span class="st-pill draft">● កំពុងបំពេញ (${st.filled} ថ្ងៃ)</span>`;
+            }
+
+            const rowCls = [
+                isCurrent ? 'is-current' : '',
+                (!hasAny && !isSub) ? 'is-empty' : ''
+            ].join(' ').trim();
+
+            rowsHtml += `<tr class="${rowCls}" data-m="${mNum}" title="ចុចដើម្បីបើកប្រតិទិនខែ ${MONTH_KM[idx]} ${y}">
+                <td>${kmNum(mNum)}. ${MONTH_KM[idx]} <small style="color:var(--label-color);font-family:var(--font-mono);">(${MONTH_SHORT_EN[idx]})</small></td>
+                <td style="font-size:11.5px;color:var(--label-color);">${periodText(y, mNum)}</td>
+                <td>${statusHtml}</td>
+                <td style="color:var(--green);font-weight:700;">${hasAny ? st.worked : '-'}</td>
+                <td style="color:var(--stamp-red);font-weight:700;">${hasAny ? st.leave : '-'}</td>
+                <td style="color:var(--stamp-ochre);font-weight:700;">${hasAny ? st.holiday : '-'}</td>
+                <td>${hasAny ? st.off : '-'}</td>
+                <td style="font-weight:700;">${hasAny ? '$' + st.total.toFixed(2) : '-'}</td>
+                <td style="font-weight:700;color:var(--navy);">${hasAny ? '$' + grand.toFixed(2) : '-'}</td>
+            </tr>`;
+        }
+
+        tbody.innerHTML = rowsHtml;
+        tbody.querySelectorAll('tr[data-m]').forEach(tr => {
+            tr.addEventListener('click', () => {
+                const targetM = Number(tr.dataset.m);
+                selectYearMonth(y, targetM);
+                document.querySelector('.container').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+
+        $('annualSubmittedCount').textContent = `បានបញ្ជូន: ${submittedCount}/12 ខែ`;
+        $('annualFilledCount').textContent = `បានបំពេញ: ${filledCount}/12 ខែ`;
+
+        tfoot.innerHTML = `<tr>
+            <td colspan="3">សរុបប្រចាំឆ្នាំ ${y} (Annual Total)</td>
+            <td style="color:var(--green);">${totWorked}</td>
+            <td style="color:var(--stamp-red);">${totLeave}</td>
+            <td style="color:var(--stamp-ochre);">${totHoliday}</td>
+            <td>${totOff}</td>
+            <td>$${totRation.toFixed(2)}</td>
+            <td>$${totGrand.toFixed(2)}</td>
+        </tr>`;
+    }
+
+    function updateSubmitStatusUI() {
+        const key = $('monthYear').value;
+        const st = periodStore[key] && periodStore[key].submittedAt;
+        const pill = $('submitStatusPill');
+        const txt = $('submitStatusText');
+        if (st) {
+            pill.classList.add('show');
+            txt.textContent = `បានបញ្ជូនរួចរាល់ (${st})`;
+        } else {
+            pill.classList.remove('show');
+        }
+    }
+
     const PERIOD_START_DAY = 26, PERIOD_END_DAY = 25;
     function periodDays(y, m) {
         const out = [];
-        const start = new Date(y, m - 2, PERIOD_START_DAY);   // JS rolls Jan back to Dec of the previous year
+        const start = new Date(y, m - 2, PERIOD_START_DAY);
         const end = new Date(y, m - 1, PERIOD_END_DAY);
         for (let dt = new Date(start); dt <= end; dt.setDate(dt.getDate() + 1)) {
             out.push({ d: dt.getDate(), mon: dt.getMonth() + 1, yr: dt.getFullYear(), w: dt.getDay() });
@@ -955,9 +1688,6 @@
         return `${shortDate(per[0])} → ${shortDate(per[per.length - 1])}`;
     }
 
-    /* ======= Cambodia public holidays 2026 =======
-       Sub-Decree No. 167 (Aug 2025) + Prakas No. 216/25, Ministry of Labour and Vocational Training (18 Sep 2025).
-       For other years add a new block, e.g. addHol(2027, 1, [1], "...", "..."). */
     const HOL = {};
     function addHol(y, m, ds, km, en) { (HOL[y] = HOL[y] || []).push(...ds.map(d => ({ m, d, km, en }))); }
     addHol(2026, 1, [1], "ទិវាចូលឆ្នាំសកល", "International New Year’s Day");
@@ -975,11 +1705,9 @@
     addHol(2026, 11, [9], "ពិធីបុណ្យឯករាជ្យជាតិ", "Independence Day");
     addHol(2026, 11, [23, 24, 25], "ព្រះរាជពិធីបុណ្យអុំទូក បណ្តែតប្រទីប និងសំពះព្រះខែ អកអំបុក", "Water Festival");
     addHol(2026, 12, [29], "ទិវាសន្តិភាពនៅកម្ពុជា", "Peace Day in Cambodia");
-    // 2027: only the fixed-date holidays so far (the rest of the 2027 list is not yet published) -> add more here
     addHol(2027, 1, [1], "ទិវាចូលឆ្នាំសកល", "International New Year’s Day");
     addHol(2027, 1, [7], "ទិវាជ័យជម្នះលើរបបប្រល័យពូជសាសន៍", "Victory over Genocide Day");
 
-    // Holidays that fall inside the period of (y, m), keyed by day number
     function holMap(y, m) {
         const o = {};
         periodDays(y, m).forEach(p => {
@@ -989,7 +1717,6 @@
         return o;
     }
 
-    // Tab name in the Google Sheet: "Oct-Nov 2026", "Nov-Dec 2026", "Dec-Jan 2027" (year = year the period ends)
     function tabName(y, m) {
         const per = periodDays(y, m), a = per[0], b = per[per.length - 1];
         return `${MONTH_EN[a.mon - 1].slice(0, 3)}-${MONTH_EN[b.mon - 1].slice(0, 3)} ${b.yr}`;
@@ -1008,7 +1735,7 @@
         return s;
     }
 
-    /* ---------- Picker (bottom sheet) ---------- */
+    /* ---------- Picker ---------- */
     let pickEl = null, pickState = null;
     function pickClose() { if (pickEl) pickEl.classList.remove('open'); pickState = null; }
     function pickRender() {
@@ -1072,7 +1799,6 @@
         input.addEventListener('click', () => pickOpen(input, getOpts, title, allowEmpty, noNew, labelOf));
     }
 
-    /* ================= Master data from Google Sheets (tab "Program") ================= */
     function fetchMasterData() {
         fetch(scriptURL + '?action=getData')
             .then(r => r.json())
@@ -1086,16 +1812,109 @@
                 PROGRAMMES = data.programmes || [];
                 TASKS = data.tasks || [];
                 if (Array.isArray(data.attCodes) && data.attCodes.length >= 3) ATT_CODES = data.attCodes.map(String);
-                ['ML', 'EL'].forEach(c => { if (!ATT_CODES.includes(c)) { const i = ATT_CODES.indexOf('PL'); ATT_CODES.splice(i >= 0 ? i + 1 : ATT_CODES.length, 0, c); } });   // keep ML / EL even if the Sheet list lacks them
+                ['ML', 'EL'].forEach(c => { if (!ATT_CODES.includes(c)) { const i = ATT_CODES.indexOf('PL'); ATT_CODES.splice(i >= 0 ? i + 1 : ATT_CODES.length, 0, c); } });
                 if (data.attMeanings && typeof data.attMeanings === 'object') ATT_MEANING = data.attMeanings;
                 renderShChips('');
                 restoreStaffFromDraft();
                 if (mode) renderMode();
+                if ($('staffName').value) pullFromSheet(true);
             })
             .catch(err => console.error('Error fetching master data:', err));
     }
 
-    /* ================= Render calendar (26th -> 25th) ================= */
+    /* ================= Pull Submitted Data from Google Sheet ================= */
+    async function pullFromSheet(silent = false) {
+        const staff = $('staffName').value.trim();
+        if (!staff) {
+            if (!silent) toast('សូមជ្រើសរើសឈ្មោះបុគ្គលិកជាមុនសិន');
+            return;
+        }
+        const { y, m } = ym();
+        const key = $('monthYear').value;
+        const per = periodDays(y, m);
+        const tab = tabName(y, m);
+        const url = `${scriptURL}?action=getStaffMonth&staffName=${encodeURIComponent(staff)}&sheetName=${encodeURIComponent(tab)}&periodStart=${encodeURIComponent(isoOf(per[0]))}&periodEnd=${encodeURIComponent(isoOf(per[per.length - 1]))}`;
+
+        if (!silent) {
+            $('loading').textContent = `កំពុងទាញទិន្នន័យរបស់ ${staff} សម្រាប់ ${tab} ពី Google Sheet...`;
+            $('loading').style.display = 'block';
+        }
+
+        try {
+            const resp = await fetch(url);
+            const data = await resp.json();
+            if (!silent) $('loading').style.display = 'none';
+
+            if (!data || data.status === 'error') {
+                if (!silent) alert((data && data.message) || 'មិនអាចទាញទិន្នន័យពី Google Sheet បានទេ (សូមពិនិត្យ Apps Script doGet action=getStaffMonth)');
+                return;
+            }
+
+            if (data.grossSalary !== '' && data.grossSalary != null && !isNaN(Number(data.grossSalary)) && Number(data.grossSalary) > 0) {
+                $('grossSalary').value = Number(data.grossSalary);
+            }
+
+            const pulledDays = {};
+            const list = Array.isArray(data.days) ? data.days : [];
+            list.forEach(item => {
+                if (!item || !item.date || !item.att) return;
+                const parts = String(item.date).split('-').map(Number);
+                if (parts.length !== 3) return;
+                const dNum = parts[2];
+                const matchPer = per.find(p => p.yr === parts[0] && p.mon === parts[1] && p.d === dNum);
+                if (!matchPer) return;
+                pulledDays[dNum] = {
+                    att: String(item.att).trim(),
+                    progs: Array.isArray(item.progs) ? item.progs.map(x => ({ p: x.p || '', t: x.t || '' })) : [],
+                    amount: item.amount !== '' && item.amount != null ? String(item.amount) : ''
+                };
+            });
+
+            if (Object.keys(pulledDays).length > 0) {
+                days = pulledDays;
+                const totalDays = per.length;
+                const st = statsOf(days);
+                const grossSalaryVal = parseFloat($('grossSalary').value) || 0;
+                const summary = {
+                    staff,
+                    monthLabel: periodText(y, m),
+                    totalDays,
+                    workedDays: st.worked,
+                    leaveDays: st.leave,
+                    holidayDays: st.holiday,
+                    offDays: st.off,
+                    unfilledDays: Math.max(totalDays - st.filled, 0),
+                    grossSalaryVal,
+                    totalAllowance: st.total,
+                    avgPerDay: st.worked ? st.total / st.worked : 0,
+                    highestDayNum: st.hiN,
+                    highestDayAmt: st.hiV
+                };
+
+                periodStore[key] = {
+                    ...(periodStore[key] || {}),
+                    days: pulledDays,
+                    submittedAt: periodStore[key]?.submittedAt || 'Sheet',
+                    summary
+                };
+
+                saveDraft();
+                render();
+                if (!silent) {
+                    showSummary(summary, false);
+                    toast(`បានទាញទិន្នន័យ ${Object.keys(pulledDays).length} ថ្ងៃរបស់ ${staff} (${tab}) រួចរាល់`);
+                }
+            } else if (!silent) {
+                toast(`មិនមានទិន្នន័យរបស់ ${staff} ក្នុង Tab "${tab}" នៅលើ Sheet ទេ`);
+            }
+        } catch (err) {
+            if (!silent) {
+                $('loading').style.display = 'none';
+                alert('មានបញ្ហាពេលទាញទិន្នន័យពី Sheet៖ ' + err);
+            }
+        }
+    }
+
     function render() {
         const { y, m } = ym();
         const hol = holMap(y, m);
@@ -1127,6 +1946,10 @@
         $('cal').innerHTML = h;
         $('monthTitle').innerHTML = `ប្រចាំខែ ${MONTH_KM[m-1]} ${kmNum(y)}<br><small style="font-weight:400;color:var(--label-color)">${periodText(y, m)} · ${n} ថ្ងៃ</small>`;
         $('periodHint').textContent = periodText(y, m) + '  →  Tab: ' + tabName(y, m);
+
+        renderMonthMenu();
+        renderAnnualSummaryTable();
+        updateSubmitStatusUI();
 
         const c = statsOf(days);
         $('liveSum').innerHTML =
@@ -1220,7 +2043,7 @@
                     if (i >= 0) { cur.progs.splice(i, 1); if (!cur.progs.length) delete days[d]; }
                     else { cur.progs.push(entry); cur.att = workAtt; if (amt !== '') cur.amount = amt; }
                 } else if (i >= 0 && cur.progs.length === 1 && cur.att === workAtt) {
-                    delete days[d];                                   // tap again = un-select
+                    delete days[d];
                 } else {
                     days[d] = { att: workAtt, progs: [entry], amount: amt };
                 }
@@ -1236,7 +2059,6 @@
         render(); saveDraft();
     }
 
-    // worked: fill every EMPTY Mon–Fri (not holiday); notwork: fill every EMPTY Sat/Sun with W
     function fillWeek(k) {
         const { y, m } = ym();
         const hol = holMap(y, m);
@@ -1284,7 +2106,46 @@
 
     function clearMonth() {
         if (!Object.keys(days).length) return;
-        if (confirm('សម្អាតទិន្នន័យទាំងអស់នៃរយៈពេលនេះ?')) { days = {}; render(); saveDraft(); }
+        if (confirm('សម្អាតទិន្នន័យទាំងអស់នៃរយៈពេលនេះ?')) {
+            days = {};
+            const key = $('monthYear').value;
+            if (periodStore[key]) delete periodStore[key].days;
+            render();
+            saveDraft();
+        }
+    }
+
+    function selectYearMonth(newY, newM) {
+        const nextVal = `${newY}-${String(newM).padStart(2, '0')}`;
+        if (nextVal === $('monthYear').value) return;
+        if (lastMonthVal) {
+            const snap = {};
+            Object.entries(days).forEach(([k, r]) => { if (r && r.att) snap[k] = r; });
+            periodStore[lastMonthVal] = {
+                ...(periodStore[lastMonthVal] || {}),
+                days: snap
+            };
+        }
+        $('monthYear').value = nextVal;
+        populateYearSelect(newY);
+        lastMonthVal = nextVal;
+        const stored = periodStore[nextVal];
+        days = {};
+        if (stored && stored.days) {
+            Object.entries(stored.days).forEach(([k, r]) => {
+                if (r && r.att) days[k] = { att: r.att, progs: r.progs || [], amount: r.amount || '' };
+            });
+        }
+        if (stored && stored.summary) {
+            showSummary(stored.summary, false);
+        } else {
+            $('summaryModal').classList.remove('show');
+        }
+        render();
+        saveDraft();
+        if ($('staffName').value && (!stored || !stored.days || !Object.keys(stored.days).length)) {
+            pullFromSheet(true);
+        }
     }
 
     function stepMonth(k) {
@@ -1292,11 +2153,10 @@
         m += k;
         if (m < 1) { m = 12; y--; }
         if (m > 12) { m = 1; y++; }
-        $('monthYear').value = `${y}-${String(m).padStart(2, '0')}`;
-        $('monthYear').dispatchEvent(new Event('change'));
+        selectYearMonth(y, m);
     }
 
-    /* ================= Day sheet (tap a day with no mode selected) ================= */
+    /* ================= Day sheet ================= */
     function renderShChips(sel) {
         $('shChips').innerHTML = ATT_CODES.map(c =>
             `<button type="button" class="chip cc" data-k="${esc(c)}" aria-pressed="${c === sel}" title="${esc(attKm(c))}"><b>${esc(c)}</b><small>${esc(attKm(c))}</small></button>`).join('');
@@ -1323,7 +2183,7 @@
         if (!field) $('shAmt').value = '';
         const el = $('shKind');
         el.textContent = a ? `● ${a} — ${attKm(a)}` : '';
-        el.style.color = k === 'work' ? 'var(--paddy-light)' : k === 'leave' ? 'var(--stamp-red)' : k === 'holiday' ? 'var(--stamp-ochre)' : 'var(--label-color)';
+        el.style.color = k === 'work' ? 'var(--green)' : k === 'leave' ? 'var(--stamp-red)' : k === 'holiday' ? 'var(--stamp-ochre)' : 'var(--label-color)';
     }
     function openSheet(d) {
         editing = d;
@@ -1373,7 +2233,7 @@
         closeSheet(); render(); saveDraft();
     };
 
-    /* ================= Export to Excel (same layout as the Google Sheet tab) ================= */
+    /* ================= Export to Excel ================= */
     function computeStats(d) {
         const n = periodDays(d.y, d.m).length;
         const s = statsOf(d.days);
@@ -1406,13 +2266,12 @@
         const wb = new ExcelJS.Workbook();
         wb.creator = 'Rising Phoenix Co., Ltd';
 
-        /* ---------- Sheet 1: Summary ---------- */
         const s1 = wb.addWorksheet('Summary', { views: [{ showGridLines: false }] });
         s1.columns = [{ width: 46 }, { width: 24 }];
         s1.mergeCells('A1:B1');
         const t1 = s1.getCell('A1');
         t1.value = `${d.staff} — ${perTxt}`;
-        t1.font = { size: 14, bold: true, color: { argb: 'FF2F5233' } };
+        t1.font = { size: 14, bold: true, color: { argb: 'FF0F4C81' } };
         t1.alignment = { horizontal: 'center' };
         const dash = v => v > 0 ? v : '-';
         [['ថ្ងៃធ្វើការ (D-HQ / D-F / D-FN)', st.worked], ['ថ្ងៃច្បាប់ (AL, SL, PL, ML, EL, DL ...)', st.leave], ['ថ្ងៃបុណ្យ (PH)', st.holiday],
@@ -1422,10 +2281,9 @@
             const a = s1.getCell(3 + i, 1), b = s1.getCell(3 + i, 2);
             a.value = r[0]; b.value = r[1]; b.alignment = { horizontal: 'right' }; b.font = { bold: true };
             if (i >= 5 && typeof r[1] === 'number') b.numFmt = '$#,##0.00';
-            a.border = b.border = { bottom: { style: 'dotted', color: { argb: 'FFB8AE90' } } };
+            a.border = b.border = { bottom: { style: 'dotted', color: { argb: 'FFB8C7D9' } } };
         });
 
-        /* ---------- Sheet 2: period tab (same layout as the Google Sheet) ---------- */
         const FIRST = 6, PAY = FIRST + 31, RAT = PAY + 1;
         const ws = wb.addWorksheet(tab, { views: [{ state: 'frozen', xSplit: 5, ySplit: 6 }] });
         [22, 12, 12, 36, 26].forEach((w, i) => ws.getColumn(i + 1).width = w);
@@ -1447,22 +2305,21 @@
         ws.getCell(6, PAY).value = 'Base pay per month'; ws.getCell(6, RAT).value = 'Field ration';
         for (let r = 5; r <= 6; r++) for (let c = 1; c <= RAT; c++) {
             const cell = ws.getCell(r, c);
-            cell.fill = solid('FF1F3A4D'); cell.font = { bold: true, color: { argb: 'FFFFFFFF' }, size: 9 };
+            cell.fill = solid('FF0F4C81'); cell.font = { bold: true, color: { argb: 'FFFFFFFF' }, size: 9 };
             cell.alignment = { horizontal: 'center', vertical: 'middle', wrapText: true }; cell.border = box();
         }
         ws.getRow(6).height = 32;
 
-        // programme rows = unique (programme, task) pairs, in order of first use
         const pairs = [];
         per.forEach(p => { const r = d.days[p.d]; if (r && r.progs) r.progs.forEach(x => { if (!pairs.some(q => q.p === x.p && (q.t || '') === (x.t || ''))) pairs.push({ p: x.p, t: x.t || '' }); }); });
         if (!pairs.length) pairs.push({ p: '', t: '' });
 
-        const FILL = { work: 'FFE9F2E7', leave: 'FFFBEAE6', holiday: 'FFFBF1D9', off: 'FFEFEFEF' };
+        const FILL = { work: 'FFE3F6EC', leave: 'FFFDE8E8', holiday: 'FFFFF3D6', off: 'FFEFF2F6' };
         const ar = 7, sr = 8, pr0 = 9, prN = pr0 + pairs.length - 1;
         ws.getCell(ar, 1).value = d.staff; ws.getCell(ar, 2).value = '';
         ws.getCell(ar, 3).value = 'Attendance'; ws.getCell(sr, 3).value = 'Σ per day';
         pairs.forEach((q, i) => { ws.getCell(pr0 + i, 3).value = 'Programme'; ws.getCell(pr0 + i, 4).value = q.p; ws.getCell(pr0 + i, 5).value = q.t; });
-        for (let r = ar; r <= prN; r++) for (let c = 1; c <= RAT; c++) { ws.getCell(r, c).border = box('FFDCD2B4'); ws.getCell(r, c).font = { size: 9 }; }
+        for (let r = ar; r <= prN; r++) for (let c = 1; c <= RAT; c++) { ws.getCell(r, c).border = box('FFCFD9E6'); ws.getCell(r, c).font = { size: 9 }; }
         ws.getCell(ar, 1).font = { bold: true, size: 9 };
         ws.getCell(sr, 3).font = { italic: true, size: 9 };
 
@@ -1481,12 +2338,11 @@
             }
             ws.getCell(sr, col).value = { formula: `SUM(${L}${pr0}:${L}${prN})`, result: cnt };
             ws.getCell(sr, col).alignment = { horizontal: 'center' };
-            ws.getCell(sr, col).fill = solid('FFF3F3F3');
+            ws.getCell(sr, col).fill = solid('FFF3F6FA');
         });
         if (st.gross > 0) ws.getCell(ar, PAY).value = st.gross;
         if (st.total > 0) ws.getCell(ar, RAT).value = st.total;
 
-        /* ---------- Save / share ---------- */
         const buf = await wb.xlsx.writeBuffer();
         const mime = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
         const blob = new Blob([buf], { type: mime });
@@ -1506,7 +2362,6 @@
         toast('បានទាញយកឯកសារ Excel');
     }
 
-    /* ===== "×" button inside inputs ===== */
     function syncClear(inp) { if (inp && inp.parentElement) inp.parentElement.classList.toggle('has', inp.value !== ''); }
     document.addEventListener('input', e => { if (e.target.matches && e.target.matches('.clearable input')) syncClear(e.target); });
     document.addEventListener('click', e => {
@@ -1523,34 +2378,49 @@
         const t = $('toast');
         t.textContent = msg; t.classList.add('show');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+        toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
     }
 
     /* ================= Form listeners ================= */
-    $('staffName').addEventListener('change', saveDraft);
-    $('grossSalary').addEventListener('input', saveDraft);
+    $('staffName').addEventListener('change', () => {
+        saveDraft();
+        if ($('staffName').value) pullFromSheet(false);
+    });
+    $('grossSalary').addEventListener('input', () => {
+        saveDraft();
+        renderAnnualSummaryTable();
+    });
+
+    $('yearSelect').addEventListener('change', () => {
+        const newY = Number($('yearSelect').value);
+        const { m } = ym();
+        selectYearMonth(newY, m);
+    });
 
     $('monthYear').addEventListener('change', () => {
         const v = $('monthYear').value;
         if (!v) { $('monthYear').value = lastMonthVal; return; }
-        if (Object.keys(days).length && !confirm('ប្តូររយៈពេលនឹងលុបទិន្នន័យដែលបានបញ្ចូលក្នុងរយៈពេលនេះ។ បន្តឬ?')) {
-            $('monthYear').value = lastMonthVal;
-            return;
-        }
-        days = {};
-        lastMonthVal = v;
-        render();
-        $('summaryModal').classList.remove('show');
-        localStorage.removeItem('timesheetLastSummary'); localStorage.removeItem('timesheetLastExport');
-        saveDraft();
+        const [yStr, mStr] = v.split('-');
+        const nextY = Number(yStr), nextM = Number(mStr);
+        if (!nextY || !nextM) { $('monthYear').value = lastMonthVal; return; }
+        $('monthYear').value = lastMonthVal;
+        selectYearMonth(nextY, nextM);
     });
 
     window.onload = function () {
-        // From the 26th onward we are already in the NEXT period (e.g. 26 Nov -> period ending 25 Dec)
+        if (localStorage.getItem('annualSummaryCollapsed') === '1') {
+            setAnnualCollapsed(true);
+        }
         const t = new Date();
         const base = new Date(t.getFullYear(), t.getMonth() + (t.getDate() >= PERIOD_START_DAY ? 1 : 0), 1);
         $('monthYear').value = `${base.getFullYear()}-${String(base.getMonth() + 1).padStart(2, '0')}`;
         applyDraftMonthIfAny();
+        const initYM = ym();
+        const clampedY = Math.max(2026, initYM.y);
+        if (clampedY !== initYM.y) {
+            $('monthYear').value = `${clampedY}-${String(initYM.m).padStart(2, '0')}`;
+        }
+        populateYearSelect(clampedY);
         lastMonthVal = $('monthYear').value;
         restoreDraftValues();
         render();
@@ -1558,13 +2428,23 @@
         restoreSummary();
     };
 
-    // --- Draft auto-save ---
     function saveDraft() {
         const staff = $('staffName').value, monthYear = $('monthYear').value, grossSalary = $('grossSalary').value;
         const dd = {};
         Object.entries(days).forEach(([d, r]) => { if (r && r.att) dd[d] = r; });
-        if (!staff && !grossSalary && !Object.keys(dd).length) { localStorage.removeItem('timesheetDraft'); return; }
-        localStorage.setItem('timesheetDraft', JSON.stringify({ v: 2, staffName: staff, monthYear, grossSalary, days: dd }));
+        if (monthYear) {
+            periodStore[monthYear] = {
+                ...(periodStore[monthYear] || {}),
+                days: dd
+            };
+        }
+        localStorage.setItem('timesheetDraft', JSON.stringify({
+            v: 3,
+            staffName: staff,
+            monthYear,
+            grossSalary,
+            periodStore
+        }));
     }
     function readDraft() {
         const raw = localStorage.getItem('timesheetDraft');
@@ -1581,31 +2461,54 @@
     function restoreDraftValues() {
         const d = readDraft();
         days = {};
+        periodStore = {};
         if (!d) return;
         if (d.grossSalary) $('grossSalary').value = d.grossSalary;
-        if (d.v === 2 && d.days) Object.entries(d.days).forEach(([k, r]) => { if (r && r.att) days[k] = { att: r.att, progs: r.progs || [], amount: r.amount || '' }; });
-        // drafts made with the old calendar-month form (no "v") are ignored: the data model changed
+        if (d.periodStore && typeof d.periodStore === 'object') {
+            periodStore = d.periodStore;
+        }
+        const curKey = $('monthYear').value;
+        if (periodStore[curKey] && periodStore[curKey].days) {
+            Object.entries(periodStore[curKey].days).forEach(([k, r]) => {
+                if (r && r.att) days[k] = { att: r.att, progs: r.progs || [], amount: r.amount || '' };
+            });
+        } else if (d.v === 2 && d.days) {
+            Object.entries(d.days).forEach(([k, r]) => {
+                if (r && r.att) days[k] = { att: r.att, progs: r.progs || [], amount: r.amount || '' };
+            });
+        }
     }
     function restoreSummary() {
+        const curKey = $('monthYear').value;
+        if (periodStore[curKey] && periodStore[curKey].summary) {
+            showSummary(periodStore[curKey].summary, false);
+            return;
+        }
         const saved = localStorage.getItem('timesheetLastSummary');
         if (!saved) return;
         try { showSummary(JSON.parse(saved), false); }
         catch (e) { localStorage.removeItem('timesheetLastSummary'); localStorage.removeItem('timesheetLastExport'); }
     }
     function clearSummaryHistory() {
-        localStorage.removeItem('timesheetLastSummary'); localStorage.removeItem('timesheetLastExport');
+        localStorage.removeItem('timesheetLastSummary');
+        localStorage.removeItem('timesheetLastExport');
+        const curKey = $('monthYear').value;
+        if (periodStore[curKey]) {
+            delete periodStore[curKey].summary;
+            delete periodStore[curKey].submittedAt;
+        }
+        saveDraft();
+        render();
         $('summaryModal').classList.remove('show');
     }
 
-    /* ================= Submit ================= */
+    /* ================= Submit (keeps filled data on screen) ================= */
     async function postData(payload) {
         const body = JSON.stringify(payload);
         try {
-            // text/plain = "simple" request (no preflight) so we can READ Apps Script's answer
             const r = await fetch(scriptURL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body });
             return await r.json();
         } catch (e) {
-            // browser blocked reading the answer -> send again blind (the sheet write is idempotent)
             await fetch(scriptURL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body });
             return { status: 'success', unconfirmed: true };
         }
@@ -1615,6 +2518,7 @@
         const staff = $('staffName').value;
         if (!staff) { alert('សូមជ្រើសរើសឈ្មោះបុគ្គលិកជាមុនសិន!'); return; }
         const { y, m } = ym();
+        const key = $('monthYear').value;
         const per = periodDays(y, m), totalDays = per.length;
         const list = [], bad = [];
         const snap = {};
@@ -1649,19 +2553,31 @@
             highestDayNum: st.hiN, highestDayAmt: st.hiV
         };
 
+        $('loading').textContent = 'កំពុងបញ្ជូនទិន្នន័យទៅកាន់ Google Sheets... សូមរង់ចាំបន្តិច!';
         $('loading').style.display = 'block';
         postData(payload).then(res => {
             $('loading').style.display = 'none';
             if (res && res.status === 'error') { alert('Google Sheet ឆ្លើយតប៖ ' + res.message); return; }
+
+            const nowTime = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+            periodStore[key] = {
+                days: snap,
+                submittedAt: nowTime,
+                summary
+            };
+
             showSummary(summary);
             localStorage.setItem('timesheetLastExport', JSON.stringify({ staff, y, m, gross: $('grossSalary').value, days: snap }));
-            localStorage.removeItem('timesheetDraft');
-            days = {};
-            $('staffName').value = '';
-            $('grossSalary').value = '';
+            saveDraft();
             render();
-            if (res && res.warnings && res.warnings.length) alert('សូមពិនិត្យ៖\n' + res.warnings.join('\n'));
-            else if (res && res.unconfirmed) toast('បានបញ្ជូន (មិនអាចបញ្ជាក់លទ្ធផលពី Google Sheet បានទេ — សូមពិនិត្យ Sheet)');
+
+            if (res && res.warnings && res.warnings.length) {
+                alert('បានបញ្ជូនរួចរាល់ — សូមពិនិត្យ៖\n' + res.warnings.join('\n'));
+            } else if (res && res.unconfirmed) {
+                toast('បានបញ្ជូនរួចរាល់ (ទិន្នន័យនៅតែរក្សាទុក — ចុចខែផ្សេងដើម្បីបំពេញបន្ត)');
+            } else {
+                toast(`បានបញ្ជូនខែ ${MONTH_KM[m-1]} ${kmNum(y)} រួចរាល់! អាចចុចខែផ្សេងទៀតបានភ្លាម`);
+            }
         }).catch(err => {
             $('loading').style.display = 'none';
             alert('មានបញ្ហាពេលបញ្ជូនទិន្នន័យ៖ ' + err);
@@ -1685,7 +2601,6 @@
         $('summaryModal').classList.add('show');
         if (persist) localStorage.setItem('timesheetLastSummary', JSON.stringify(s));
     }
-
 </script>
 
 </body>
