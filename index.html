@@ -1149,9 +1149,14 @@
             .brand-title { font-size: 16px; }
             .brand-subtitle { font-size: 11.5px; }
         }
+
+        /* offline banner */
+        .offline-bar { position: sticky; top: 0; z-index: 60; padding: 7px 12px; padding-top: calc(7px + env(safe-area-inset-top, 0px)); text-align: center; font-size: 13px; font-weight: 700; color: #fff; background: #B26A00; box-shadow: 0 2px 6px rgba(0,0,0,.25); }
+        .offline-bar[hidden] { display: none; }
     </style>
 </head>
 <body data-theme="light">
+<div class="offline-bar" id="offlineBar" role="status" hidden></div>
 
 <div class="container">
     <div class="header-band">
@@ -1799,27 +1804,49 @@
         input.addEventListener('click', () => pickOpen(input, getOpts, title, allowEmpty, noNew, labelOf));
     }
 
+    /* ---- master data (staff / programmes / tasks / codes) is saved on the phone so the form still works offline ---- */
+    const MASTER_KEY = 'timesheetMasterData';
+    let masterFromCache = false;
+    function readMasterCache() { try { return JSON.parse(localStorage.getItem(MASTER_KEY) || 'null'); } catch (e) { return null; } }
+
+    function applyMasterData(data) {
+        const sel = $('staffName');
+        sel.innerHTML = '<option value="">-- ជ្រើសរើសឈ្មោះ --</option>';
+        (data.staffs || []).forEach(s => {
+            const o = document.createElement('option'); o.value = s; o.textContent = s; sel.appendChild(o);
+        });
+        PROGRAMMES = data.programmes || [];
+        TASKS = data.tasks || [];
+        if (Array.isArray(data.attCodes) && data.attCodes.length >= 3) ATT_CODES = data.attCodes.map(String);
+        ['ML', 'EL'].forEach(c => { if (!ATT_CODES.includes(c)) { const i = ATT_CODES.indexOf('PL'); ATT_CODES.splice(i >= 0 ? i + 1 : ATT_CODES.length, 0, c); } });
+        if (data.attMeanings && typeof data.attMeanings === 'object') ATT_MEANING = data.attMeanings;
+        renderShChips('');
+        restoreStaffFromDraft();
+        if (mode) renderMode();
+        if ($('staffName').value) pullFromSheet(true);
+    }
+
     function fetchMasterData() {
-        fetch(scriptURL + '?action=getData')
+        const cached = readMasterCache();
+        const useCache = (why) => {
+            if (!cached) { if (why) toast(why); return; }
+            masterFromCache = true;
+            applyMasterData(cached);
+            toast('គ្មាន Internet — ប្រើបញ្ជីឈ្មោះ / Programme ដែលបានរក្សាទុកក្នុងទូរស័ព្ទ');
+        };
+        if (!navigator.onLine) { useCache('គ្មាន Internet ហើយមិនទាន់មានបញ្ជីរក្សាទុក — សូមបើកម្តងទៀតពេលមាន Internet'); return; }
+        const ctl = new AbortController();
+        const tm = setTimeout(() => ctl.abort(), 12000);          // weak signal: do not wait forever
+        fetch(scriptURL + '?action=getData', { signal: ctl.signal })
             .then(r => r.json())
             .then(data => {
-                if (data.status === 'error') { alert(data.message); return; }
-                const sel = $('staffName');
-                sel.innerHTML = '<option value="">-- ជ្រើសរើសឈ្មោះ --</option>';
-                (data.staffs || []).forEach(s => {
-                    const o = document.createElement('option'); o.value = s; o.textContent = s; sel.appendChild(o);
-                });
-                PROGRAMMES = data.programmes || [];
-                TASKS = data.tasks || [];
-                if (Array.isArray(data.attCodes) && data.attCodes.length >= 3) ATT_CODES = data.attCodes.map(String);
-                ['ML', 'EL'].forEach(c => { if (!ATT_CODES.includes(c)) { const i = ATT_CODES.indexOf('PL'); ATT_CODES.splice(i >= 0 ? i + 1 : ATT_CODES.length, 0, c); } });
-                if (data.attMeanings && typeof data.attMeanings === 'object') ATT_MEANING = data.attMeanings;
-                renderShChips('');
-                restoreStaffFromDraft();
-                if (mode) renderMode();
-                if ($('staffName').value) pullFromSheet(true);
+                clearTimeout(tm);
+                if (data.status === 'error') { alert(data.message); useCache(); return; }
+                try { localStorage.setItem(MASTER_KEY, JSON.stringify(data)); } catch (e) {}
+                masterFromCache = false;
+                applyMasterData(data);
             })
-            .catch(err => console.error('Error fetching master data:', err));
+            .catch(err => { clearTimeout(tm); console.error('Error fetching master data:', err); useCache('មិនអាចទាញបញ្ជីពី Google Sheet បានទេ'); });
     }
 
     /* ================= Pull Submitted Data from Google Sheet ================= */
@@ -1829,6 +1856,7 @@
             if (!silent) toast('សូមជ្រើសរើសឈ្មោះបុគ្គលិកជាមុនសិន');
             return;
         }
+        if (!navigator.onLine) { if (!silent) toast('គ្មាន Internet — មិនអាចទាញទិន្នន័យពី Google Sheet បានទេ'); return; }
         const { y, m } = ym();
         const key = $('monthYear').value;
         const per = periodDays(y, m);
@@ -2407,6 +2435,63 @@
         selectYearMonth(nextY, nextM);
     });
 
+    /* ================= Offline support =================
+       1) sw.js (service worker) lets the app open with no internet.
+       2) A submit made offline is kept on the phone and sent automatically when internet returns. */
+    const PENDING_KEY = 'timesheetPendingPosts';
+    function readPending() { try { return JSON.parse(localStorage.getItem(PENDING_KEY) || '{}') || {}; } catch (e) { return {}; } }
+    function writePending(q) {
+        if (Object.keys(q).length) localStorage.setItem(PENDING_KEY, JSON.stringify(q)); else localStorage.removeItem(PENDING_KEY);
+    }
+    function updateOfflineBar() {
+        const n = Object.keys(readPending()).length, bar = $('offlineBar');
+        let msg = '';
+        if (!navigator.onLine) msg = 'គ្មាន Internet — នៅតែបំពេញបាន ទិន្នន័យរក្សាទុកក្នុងទូរស័ព្ទ' + (n ? ` · រង់ចាំបញ្ជូន ${n}` : '');
+        else if (n) msg = `មានទិន្នន័យរង់ចាំបញ្ជូន ${n} — កំពុងបញ្ជូនទៅ Google Sheet...`;
+        bar.textContent = msg;
+        bar.hidden = !msg;
+    }
+    function queueOffline(payload, summary, snap, key) {
+        $('loading').style.display = 'none';
+        const q = readPending();
+        q[payload.staffName + '|' + payload.sheetName] = { payload, queuedAt: Date.now() };   // newest version replaces the older one
+        writePending(q);
+        periodStore[key] = { days: snap, submittedAt: new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) + ' (រង់ចាំបញ្ជូន)', summary };
+        saveDraft(); render(); updateOfflineBar();
+        alert('គ្មាន Internet — ទិន្នន័យត្រូវបានរក្សាទុកក្នុងទូរស័ព្ទរួចហើយ។\nប្រព័ន្ធនឹងបញ្ជូនទៅ Google Sheet ដោយស្វ័យប្រវត្តិ ពេលមាន Internet ត្រឡប់មកវិញ (សូមបើកកម្មវិធីនេះម្តងទៀត ប្រសិនបើអ្នកបានបិទវា)។');
+    }
+    let flushing = false;
+    async function flushPending() {
+        if (flushing || !navigator.onLine) return;
+        const q = readPending(), keys = Object.keys(q);
+        if (!keys.length) return;
+        flushing = true; updateOfflineBar();
+        let ok = 0; const notes = [];
+        for (const k of keys) {
+            try {
+                const res = await postData(q[k].payload);
+                delete q[k];
+                if (res && res.status === 'error') notes.push(k.split('|')[0] + ': ' + res.message);
+                else { ok++; if (res && res.warnings) notes.push(...res.warnings); }
+            } catch (e) { break; }                    // still offline / failed -> keep the rest for next time
+        }
+        writePending(q);
+        flushing = false; updateOfflineBar();
+        if (ok) toast(`បានបញ្ជូនទិន្នន័យដែលរង់ចាំ ${ok} ទៅ Google Sheet រួចរាល់`);
+        if (notes.length) alert('សូមពិនិត្យ៖\n' + notes.join('\n'));
+    }
+    window.addEventListener('online', () => {
+        updateOfflineBar();
+        flushPending();
+        if (masterFromCache) fetchMasterData();       // refresh the lists that came from the phone's copy
+    });
+    window.addEventListener('offline', updateOfflineBar);
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(e => console.warn('Service worker:', e)));
+    }
+    updateOfflineBar();
+    setTimeout(flushPending, 1500);
+
     window.onload = function () {
         if (localStorage.getItem('annualSummaryCollapsed') === '1') {
             setAnnualCollapsed(true);
@@ -2505,6 +2590,7 @@
     /* ================= Submit (keeps filled data on screen) ================= */
     async function postData(payload) {
         const body = JSON.stringify(payload);
+        if (!navigator.onLine) throw new TypeError('offline');
         try {
             const r = await fetch(scriptURL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body });
             return await r.json();
@@ -2553,6 +2639,7 @@
             highestDayNum: st.hiN, highestDayAmt: st.hiV
         };
 
+        if (!navigator.onLine) { queueOffline(payload, summary, snap, key); return; }
         $('loading').textContent = 'កំពុងបញ្ជូនទិន្នន័យទៅកាន់ Google Sheets... សូមរង់ចាំបន្តិច!';
         $('loading').style.display = 'block';
         postData(payload).then(res => {
@@ -2580,6 +2667,7 @@
             }
         }).catch(err => {
             $('loading').style.display = 'none';
+            if (err instanceof TypeError || !navigator.onLine) { queueOffline(payload, summary, snap, key); return; }   // network went away
             alert('មានបញ្ហាពេលបញ្ជូនទិន្នន័យ៖ ' + err);
         });
     }
